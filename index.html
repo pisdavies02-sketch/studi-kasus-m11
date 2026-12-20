@@ -185,6 +185,8 @@
       measurementId: "G-7RV5YRDXJQ"
     };
 
+    const BASE_PATH = "studi_kasus_m11";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
@@ -224,7 +226,7 @@
     logoutBtn.addEventListener("click", () => signOut(auth));
 
     manualToggle.addEventListener("change", () => {
-      set(ref(db, "greenhouse/control"), {
+      set(ref(db, `${BASE_PATH}/control`), {
         manual: manualToggle.checked,
         led: currentLedState
       });
@@ -233,7 +235,7 @@
     ledToggleBtn.addEventListener("click", () => {
       currentLedState = !currentLedState;
       manualToggle.checked = true;
-      set(ref(db, "greenhouse/control"), {
+      set(ref(db, `${BASE_PATH}/control`), {
         manual: true,
         led: currentLedState
       });
@@ -245,7 +247,7 @@
         dashboard.classList.remove("hidden");
         document.getElementById("userLabel").textContent = "Masuk sebagai: " + user.email;
 
-        onValue(ref(db, "greenhouse/sensors"), (snap) => {
+        onValue(ref(db, `${BASE_PATH}/sensors`), (snap) => {
           const d = snap.val();
           if (!d) return;
 
